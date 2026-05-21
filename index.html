@@ -687,7 +687,48 @@
       }
     }
 
-    function initSection4() {}
+    function initSection4() {
+      const dieRects = Array.from(
+        document.querySelectorAll('#s4-die-layer rect')
+      ).filter(el => !el.classList.contains('s4-label'));
+
+      window.tl4 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#section-4',
+          pin: !DEV_MODE && !IS_MOBILE,
+          start: 'top top',
+          end: DEV_MODE ? '+=800' : '+=3000',
+          scrub: 1
+        }
+      });
+
+      window.tl4
+        // Title fades in
+        .to('#s4-title', { opacity: 1, duration: 0.3 })
+
+        // Beat 1: your design appears
+        .to('#s4-design-layer', { opacity: 1, duration: 0.3 }, '>0.2')
+        .to('#s4-label-design', { opacity: 1, duration: 0.2 }, '<0.1')
+
+        // Beat 2: die grid fills in
+        .to('#s4-design-layer', { opacity: 0, duration: 0.2 }, '>0.3')
+        .to('#s4-die-layer', { opacity: 1, duration: 0.1 }, '<')
+        .to(dieRects, { opacity: 1, duration: 0.4, stagger: { amount: 1.2, from: 'start' } }, '<0.1')
+        .to('#s4-label-die', { opacity: 1, duration: 0.2 }, '>0.1')
+
+        // Beat 3: reticle grid
+        .to('#s4-die-layer', { opacity: 0, duration: 0.3 }, '>0.4')
+        .to('#s4-reticle-layer', { opacity: 1, duration: 0.3 }, '<0.1')
+        .to('#s4-label-reticle', { opacity: 1, duration: 0.2 }, '<0.2')
+
+        // Beat 4: wafer circle
+        .to('#s4-reticle-layer', { opacity: 0, duration: 0.3 }, '>0.4')
+        .to('#s4-wafer-layer', { opacity: 1, duration: 0.4 }, '<0.1')
+        .to('#s4-label-wafer', { opacity: 1, duration: 0.2 }, '<0.2')
+
+        // Final text
+        .to('#s4-final-text', { opacity: 1, duration: 0.4 }, '>0.3');
+    }
 
     window.addEventListener('load', () => {
       buildDieLayer();
