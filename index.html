@@ -308,6 +308,7 @@
   <script>
     gsap.registerPlugin(ScrollTrigger);
     const DEV_MODE = new URLSearchParams(location.search).has('dev');
+    const IS_MOBILE = window.innerWidth <= 768;
 
     if (DEV_MODE) {
       document.getElementById('dev-nav').classList.add('visible');
@@ -353,7 +354,23 @@
         .to('#s1-headline', { opacity: 1, y: 0, duration: 0.5 }, '>')
         .to('#s1-subtitle', { opacity: 1, duration: 0.5 }, '>0.1');
     }
-    function initSection2() {}
+    function initSection2() {
+      window.tl2 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#section-2',
+          pin: !DEV_MODE && !IS_MOBILE,
+          start: 'top top',
+          end: DEV_MODE ? '+=400' : '+=1600',
+          scrub: 1
+        }
+      });
+
+      window.tl2
+        .to('#s2-title', { opacity: 1, duration: 0.4 })
+        .to('#s2-block-1', { opacity: 1, x: 0, duration: 0.4 }, '>0.2')
+        .to('#s2-block-2', { opacity: 1, x: 0, duration: 0.4 }, '>0.15')
+        .to('#s2-block-3', { opacity: 1, x: 0, duration: 0.4 }, '>0.15');
+    }
     function initSection3() {}
     function initSection4() {}
 
