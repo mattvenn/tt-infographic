@@ -216,6 +216,108 @@
       color: var(--color-text-muted);
       line-height: 1.5;
     }
+
+    #section-3 { padding-top: 56px; gap: 0; align-items: stretch; }
+
+    .s3-layout {
+      display: flex;
+      width: 100%;
+      max-width: 900px;
+      gap: 40px;
+      align-items: flex-start;
+      padding: 0 32px;
+    }
+
+    .s3-left, .s3-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #s3-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateX(80px);
+      margin-bottom: 24px;
+    }
+
+    #s3-logo-wrap svg {
+      height: 48px;
+      width: auto;
+      fill: white;
+    }
+
+    #s3-logo-underline {
+      height: 3px;
+      width: 80px;
+      background: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .s3-problem-block {
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .s3-problem-block .strike-line {
+      position: absolute;
+      left: 16px; right: 16px;
+      top: 50%;
+      height: 2px;
+      background: var(--color-text-muted);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .solution-block {
+      border: 1px solid rgba(124, 58, 237, 0.5);
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(124, 58, 237, 0.05);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .solution-block .sol-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-primary-light);
+    }
+
+    .solution-block .sol-sub {
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    #s3-cta {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 8px;
+      opacity: 0;
+      transform: scale(0.85);
+      align-self: flex-start;
+    }
   </style>
 </head>
 <body>
@@ -295,7 +397,51 @@
       </div>
     </div>
   </section>
-  <section id="section-3"></section>
+  <section id="section-3">
+    <div class="s3-layout">
+      <div class="s3-left">
+        <!-- TODO: REPLACE WITH REAL ASSET — Tiny Tapeout logo treatment -->
+        <div id="s3-logo-wrap">
+          <svg viewBox="0 0 682 459" xmlns="http://www.w3.org/2000/svg">
+            <g><path d="M341,96.4c-44.5,0-83.9,21.9-108.1,55.5c-7.9,11-14.2,23.2-18.5,36.4h21.6h52.1v90.1h39.3v-24.3h22.7v87.8
+              c-3,0.3-6.1,0.4-9.2,0.4c-62.2,0-112.8-50.6-112.8-112.8c0-10.3,1.4-20.2,4-29.6h-21c-2.2,9.5-3.3,19.4-3.3,29.6
+              c0,73.4,59.7,133.1,133.1,133.1c3.1,0,6.1-0.1,9.2-0.3c1.7-0.1,3.4-0.3,5.1-0.5c0.1,0,0.3,0,0.4,0c11.8-1.3,23.1-4.1,33.8-8.3v0
+              c0,0,0,0,0,0v-99.4H428v-36.4H327.5v-29.5H366v-36.4H259.3c20.5-21.6,49.6-35.1,81.7-35.1c62.2,0,112.8,50.6,112.8,112.8
+              c0,40.1-21,75.4-52.6,95.4v23.4c43.3-22,73-67,73-118.8C474.1,156.1,414.4,96.4,341,96.4z"/></g>
+          </svg>
+          <div id="s3-logo-underline"></div>
+        </div>
+        <!-- Problem blocks re-rendered for Section 3 (own copies, not Section 2 DOM) -->
+        <div class="s3-problem-block" id="s3-pb-1">
+          <span>💰</span><span>Cost to manufacture — $20M+ to start</span>
+          <div class="strike-line" id="s3-strike-1"></div>
+        </div>
+        <div class="s3-problem-block" id="s3-pb-2">
+          <span>🛠️</span><span>Expensive tools — $100,000s per year</span>
+          <div class="strike-line" id="s3-strike-2"></div>
+        </div>
+        <div class="s3-problem-block" id="s3-pb-3">
+          <span>🔒</span><span>Closed industry — few learning resources</span>
+          <div class="strike-line" id="s3-strike-3"></div>
+        </div>
+      </div>
+      <div class="s3-right">
+        <div class="solution-block" id="s3-sol-1">
+          <span class="sol-heading">✅ From just €185</span>
+          <span class="sol-sub">Get your own design manufactured and delivered</span>
+        </div>
+        <div class="solution-block" id="s3-sol-2">
+          <span class="sol-heading">✅ Free open source tools</span>
+          <span class="sol-sub">Tiny Tapeout uses tools anyone can access</span>
+        </div>
+        <div class="solution-block" id="s3-sol-3">
+          <span class="sol-heading">✅ Welcoming community</span>
+          <span class="sol-sub">Get help designing your first chip</span>
+        </div>
+        <a href="#" id="s3-cta">Get Started →</a>
+      </div>
+    </div>
+  </section>
   <section id="section-4"></section>
 
   <div id="dev-nav">
