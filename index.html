@@ -517,7 +517,27 @@
         .to('#s2-block-2', { opacity: 1, x: 0, duration: 0.4 }, '>0.15')
         .to('#s2-block-3', { opacity: 1, x: 0, duration: 0.4 }, '>0.15');
     }
-    function initSection3() {}
+    function initSection3() {
+      window.tl3 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#section-3',
+          pin: !DEV_MODE && !IS_MOBILE,
+          start: 'top top',
+          end: DEV_MODE ? '+=400' : '+=2000',
+          scrub: 1
+        }
+      });
+
+      window.tl3
+        .to('#s3-logo-wrap', { opacity: 1, x: 0, duration: 0.4 })
+        .to('#s3-logo-underline', { scaleX: 1, duration: 0.3 }, '>')
+        .to(['#s3-strike-1', '#s3-strike-2', '#s3-strike-3'], { scaleX: 1, duration: 0.4 }, '>0.2')
+        .to(['#s3-pb-1', '#s3-pb-2', '#s3-pb-3'], { opacity: 0.3, duration: 0.3 }, '<')
+        .to('#s3-sol-1', { opacity: 1, y: 0, duration: 0.4 }, '>0.2')
+        .to('#s3-sol-2', { opacity: 1, y: 0, duration: 0.4 }, '>0.1')
+        .to('#s3-sol-3', { opacity: 1, y: 0, duration: 0.4 }, '>0.1')
+        .to('#s3-cta', { opacity: 1, scale: 1, duration: 0.4 }, '>0.2');
+    }
     function initSection4() {}
 
     window.addEventListener('load', () => {
