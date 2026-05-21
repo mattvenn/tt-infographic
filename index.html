@@ -166,7 +166,18 @@
       document.body.style.setProperty('--dev-mode', '1');
     }
 
-    function initProgressBar() {}
+    function initProgressBar() {
+      gsap.to('#progress-bar', {
+        width: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: 'body',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.3
+        }
+      });
+    }
     function initSection1() {}
     function initSection2() {}
     function initSection3() {}
