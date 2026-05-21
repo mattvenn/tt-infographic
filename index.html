@@ -274,6 +274,7 @@
       position: absolute;
       left: 16px; right: 16px;
       top: 50%;
+      margin-top: -1px;
       height: 2px;
       background: var(--color-text-muted);
       transform: scaleX(0);
@@ -479,7 +480,7 @@
       window.tl1 = gsap.timeline({
         scrollTrigger: {
           trigger: '#section-1',
-          pin: !DEV_MODE,
+          pin: !DEV_MODE && !IS_MOBILE,
           start: 'top top',
           end: pinDuration,
           scrub: 1,
