@@ -361,17 +361,21 @@
       #s2-title,
       .problem-block,
       #s3-logo-wrap,
+      #s3-logo-underline,
+      .strike-line,
       .s3-problem-block,
       .solution-block,
       #s3-cta,
       #s4-title,
-      #s4-design-layer,
       #s4-die-layer,
       #s4-wafer-layer,
       #s4-final-text,
       .s4-label { opacity: 1 !important; transform: none !important; }
 
-      /* Show wafer beat-4 state by default on mobile */
+      /* Hide beat-1 design layer on mobile — show wafer (beat-4) state */
+      #s4-design-layer { display: none; }
+
+      /* Show die rects at full opacity */
       #s4-die-layer rect { opacity: 1 !important; }
 
       /* Layout adjustments */
@@ -580,6 +584,7 @@
     }
     function initSection1() {
       const pinDuration = DEV_MODE ? '+=400' : '+=1400';
+      let chipTween = null;
 
       window.tl1 = gsap.timeline({
         scrollTrigger: {
@@ -589,7 +594,7 @@
           end: pinDuration,
           scrub: 1,
           onEnter: () => {
-            gsap.to('#s1-chip-wrap svg', {
+            if (!chipTween) chipTween = gsap.to('#s1-chip-wrap svg', {
               rotation: 360,
               duration: 20,
               repeat: -1,
