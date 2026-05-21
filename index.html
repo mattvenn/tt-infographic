@@ -127,6 +127,51 @@
     }
 
     #dev-nav button:hover { background: var(--color-primary); }
+
+    #section-1 {
+      flex-direction: column;
+      text-align: center;
+      padding-top: 56px;
+    }
+
+    #s1-chip-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    #s1-chip-wrap svg {
+      width: min(500px, 90vw);
+      height: auto;
+    }
+
+    #s1-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #s1-headline {
+      font-size: clamp(28px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      max-width: 700px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    #s1-subtitle {
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--color-text-muted);
+      max-width: 500px;
+      opacity: 0;
+    }
   </style>
 </head>
 <body>
@@ -145,7 +190,47 @@
   </nav>
   <div id="grid-bg"></div>
 
-  <section id="section-1"></section>
+  <section id="section-1">
+    <!-- TODO: REPLACE WITH REAL ASSET — isometric chip (Section 1 background) -->
+    <div id="s1-chip-wrap">
+      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top face -->
+        <polygon points="200,133 265,170 200,207 135,170"
+                 fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.5"/>
+        <!-- Right face -->
+        <polygon points="265,170 200,207 200,235 265,198"
+                 fill="rgba(124,58,237,0.08)" stroke="#7c3aed" stroke-width="1.5"/>
+        <!-- Left face -->
+        <polygon points="135,170 200,207 200,235 135,198"
+                 fill="rgba(124,58,237,0.05)" stroke="#7c3aed" stroke-width="1.5"/>
+        <!-- Inner die on top face -->
+        <polygon points="200,147 240,170 200,193 160,170"
+                 fill="rgba(124,58,237,0.25)" stroke="#a78bfa" stroke-width="1"/>
+        <!-- Pins — near-right edge -->
+        <line x1="252" y1="168" x2="257" y2="177" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="238" y1="176" x2="243" y2="185" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="225" y1="184" x2="230" y2="193" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="211" y1="192" x2="216" y2="201" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins — near-left edge -->
+        <line x1="189" y1="192" x2="184" y2="201" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="175" y1="184" x2="170" y2="193" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="162" y1="176" x2="157" y2="185" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="148" y1="168" x2="143" y2="177" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins — far-right edge -->
+        <line x1="216" y1="142" x2="221" y2="133" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="232" y1="151" x2="237" y2="142" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="249" y1="160" x2="254" y2="151" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pins — far-left edge -->
+        <line x1="184" y1="142" x2="179" y2="133" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="168" y1="151" x2="163" y2="142" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        <line x1="151" y1="160" x2="146" y2="151" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="s1-content">
+      <h1 id="s1-headline">Chips are the most advanced<br>human technology</h1>
+      <p id="s1-subtitle">But less than 0.01% of people know how to design them</p>
+    </div>
+  </section>
   <section id="section-2"></section>
   <section id="section-3"></section>
   <section id="section-4"></section>
@@ -178,7 +263,33 @@
         }
       });
     }
-    function initSection1() {}
+    function initSection1() {
+      const pinDuration = DEV_MODE ? 0 : '+=1400';
+
+      window.tl1 = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#section-1',
+          pin: !DEV_MODE,
+          start: 'top top',
+          end: pinDuration,
+          scrub: 1,
+          onEnter: () => {
+            gsap.to('#s1-chip-wrap svg', {
+              rotation: 360,
+              duration: 20,
+              repeat: -1,
+              ease: 'none',
+              transformOrigin: '50% 50%'
+            });
+          }
+        }
+      });
+
+      window.tl1
+        .to('#s1-chip-wrap', { opacity: 1, duration: 0.3 })
+        .to('#s1-headline', { opacity: 1, y: 0, duration: 0.5 }, '>')
+        .to('#s1-subtitle', { opacity: 1, duration: 0.5 }, '>0.1');
+    }
     function initSection2() {}
     function initSection3() {}
     function initSection4() {}
