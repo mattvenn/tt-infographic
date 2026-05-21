@@ -101,6 +101,32 @@
 
     section { z-index: 1; }
     #navbar, #progress-bar { z-index: 999; }
+
+    #dev-nav {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1000;
+    }
+
+    #dev-nav.visible { display: flex; }
+
+    #dev-nav button {
+      background: rgba(124, 58, 237, 0.8);
+      color: white;
+      border: 1px solid var(--color-primary);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    #dev-nav button:hover { background: var(--color-primary); }
   </style>
 </head>
 <body>
@@ -124,11 +150,21 @@
   <section id="section-3"></section>
   <section id="section-4"></section>
 
-  <div id="dev-nav"></div>
+  <div id="dev-nav">
+    <button onclick="document.getElementById('section-1').scrollIntoView()">§1 Hook</button>
+    <button onclick="document.getElementById('section-2').scrollIntoView()">§2 Problem</button>
+    <button onclick="document.getElementById('section-3').scrollIntoView()">§3 Solution</button>
+    <button onclick="document.getElementById('section-4').scrollIntoView()">§4 Wafer</button>
+  </div>
 
   <script>
     gsap.registerPlugin(ScrollTrigger);
     const DEV_MODE = new URLSearchParams(location.search).has('dev');
+
+    if (DEV_MODE) {
+      document.getElementById('dev-nav').classList.add('visible');
+      document.body.style.setProperty('--dev-mode', '1');
+    }
 
     function initProgressBar() {}
     function initSection1() {}
