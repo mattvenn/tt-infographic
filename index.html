@@ -172,6 +172,50 @@
       max-width: 500px;
       opacity: 0;
     }
+
+    #section-2 { flex-direction: column; padding-top: 56px; gap: 48px; }
+
+    #s2-title {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+    }
+
+    .problem-blocks {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 32px;
+    }
+
+    .problem-block {
+      border: 1px solid var(--color-block-border);
+      border-radius: 8px;
+      padding: 28px 24px;
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(34, 211, 238, 0.03);
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    .problem-block .block-icon { font-size: 28px; }
+
+    .problem-block .block-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-cyan);
+    }
+
+    .problem-block .block-sub {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -231,7 +275,26 @@
       <p id="s1-subtitle">But less than 0.01% of people know how to design them</p>
     </div>
   </section>
-  <section id="section-2"></section>
+  <section id="section-2">
+    <h2 id="s2-title">Why is chip design so hard?</h2>
+    <div class="problem-blocks">
+      <div class="problem-block" id="s2-block-1">
+        <span class="block-icon">💰</span>
+        <span class="block-heading">Cost to manufacture</span>
+        <span class="block-sub">Modern chips cost $20M+ just to get started</span>
+      </div>
+      <div class="problem-block" id="s2-block-2">
+        <span class="block-icon">🛠️</span>
+        <span class="block-heading">Expensive tools</span>
+        <span class="block-sub">EDA software costs $100,000s per person per year</span>
+      </div>
+      <div class="problem-block" id="s2-block-3">
+        <span class="block-icon">🔒</span>
+        <span class="block-heading">Closed industry</span>
+        <span class="block-sub">Secretive, hard to break into, few learning resources</span>
+      </div>
+    </div>
+  </section>
   <section id="section-3"></section>
   <section id="section-4"></section>
 
