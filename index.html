@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiny Tapeout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --color-bg:            #0d0d1a;
+      --color-primary:       #7c3aed;
+      --color-primary-light: #a78bfa;
+      --color-cyan:          #22d3ee;
+      --color-text:          #e2e8f0;
+      --color-text-muted:    rgba(226, 232, 240, 0.5);
+      --color-grid:          rgba(34, 211, 238, 0.06);
+      --color-block-border:  rgba(34, 211, 238, 0.6);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <nav id="navbar"></nav>
+  <div id="grid-bg"></div>
+
+  <section id="section-1"></section>
+  <section id="section-2"></section>
+  <section id="section-3"></section>
+  <section id="section-4"></section>
+
+  <div id="dev-nav"></div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const DEV_MODE = new URLSearchParams(location.search).has('dev');
+
+    function initProgressBar() {}
+    function initSection1() {}
+    function initSection2() {}
+    function initSection3() {}
+    function initSection4() {}
+
+    window.addEventListener('load', () => {
+      initProgressBar();
+      initSection1();
+      initSection2();
+      initSection3();
+      initSection4();
+    });
+  </script>
+</body>
+</html>
