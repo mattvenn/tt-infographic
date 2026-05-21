@@ -352,6 +352,38 @@
     }
 
     #s4-final-text strong { color: var(--color-primary-light); }
+
+    @media (max-width: 768px) {
+      /* Disable all entrance animations — show everything at full opacity */
+      #s1-chip-wrap,
+      #s1-headline,
+      #s1-subtitle,
+      #s2-title,
+      .problem-block,
+      #s3-logo-wrap,
+      .s3-problem-block,
+      .solution-block,
+      #s3-cta,
+      #s4-title,
+      #s4-design-layer,
+      #s4-die-layer,
+      #s4-wafer-layer,
+      #s4-final-text,
+      .s4-label { opacity: 1 !important; transform: none !important; }
+
+      /* Show wafer beat-4 state by default on mobile */
+      #s4-die-layer rect { opacity: 1 !important; }
+
+      /* Layout adjustments */
+      .s3-layout { flex-direction: column; }
+      .problem-blocks { flex-direction: column; align-items: center; }
+      .problem-block { width: 100%; max-width: 340px; }
+
+      /* Navbar: hide CTA on very small screens */
+      @media (max-width: 420px) {
+        #navbar .nav-cta { display: none; }
+      }
+    }
   </style>
 </head>
 <body>
